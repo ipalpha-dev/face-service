@@ -11,7 +11,9 @@ Used by the camping backend (`FACE_SERVICE_URL`) to
 
 ## Stack
 
-- **Detection + embeddings**: InsightFace `buffalo_l` (SCRFD detector + ArcFace, 512 floats)
+- **Detection + embeddings**: the InsightFace pack named by `FACE_MODEL` (512 floats). IPAlpha runs `antelopev2` with only its
+  SCRFD-10G detector and ArcFace R100 (glintr100) recogniser in the pack folder: the deployment's `model-pack` initContainer (and
+  `./run`'s `face-model-pack` job) puts exactly those two files there, so the landmark and gender/age models are never loaded
 - **Runtime**: ONNX Runtime — CUDA when a GPU is present, CPU otherwise
 - **API**: FastAPI + Uvicorn
 - The model pack downloads on first start into `FACE_MODEL_ROOT` (a PVC in production)
